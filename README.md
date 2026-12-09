@@ -7,7 +7,11 @@ Your switches are kept in your browser only. Nothing changes for anyone else in 
 
 # Install
 
-In HACS, open the menu → Custom repositories, add this repository's URL with the type Dashboard, and install Design 01.
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mbb365&repository=design-01&category=plugin)
+
+Select the button to open Design 01 in the Marketplace on your own Home Assistant, then install it. On Home Assistant before 2026.11, the same button opens it in HACS.
+
+Or do it by hand: in the Marketplace (or HACS), add this repository's URL as a custom repository with the type Dashboard, and install Design 01.
 
 So it loads on every page (settings too, not only dashboards), add this to configuration.yaml and restart Home Assistant:
 
@@ -16,7 +20,7 @@ frontend:
     - /hacsfiles/design-01/design-01.js
 Reload the page. The Design 01 button is at the bottom centre.
 
-To remove it, delete those lines and uninstall it in HACS.
+To remove it, delete those lines and uninstall it in the Marketplace (or HACS).
 
 
 ## What the switches do
@@ -306,7 +310,7 @@ Every size and space is on the 4 px scale except the hairline (decided 2 Dec).
 
 ## Install
 
-1. In HACS, open the menu → **Custom repositories**, add this repository's URL with the type **Dashboard**, and install **Design 01**.
+1. In the Marketplace (or HACS before 2026.11), add this repository's URL as a custom repository with the type **Dashboard**, and install **Design 01**.
 2. So it loads on every page (settings too, not only dashboards), add this to `configuration.yaml` and restart Home Assistant:
 
    ```yaml
@@ -317,7 +321,7 @@ Every size and space is on the 4 px scale except the hairline (decided 2 Dec).
 
 3. Reload the page. The **Design 01** button is at the bottom centre.
 
-To remove it, delete those lines and uninstall it in HACS.
+To remove it, delete those lines and uninstall it in the Marketplace (or HACS).
 
 ## For testing only
 
