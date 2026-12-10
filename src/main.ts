@@ -22,7 +22,7 @@ import {
   type GroupKey,
 } from "./rules";
 
-const VERSION = "0.3.8";
+const VERSION = "0.3.9";
 
 declare global {
   interface Window {

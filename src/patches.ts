@@ -79,6 +79,9 @@ export const PATCHES: Record<string, string> = {
          round the tile stays equal when the tile is shorter */
       box-sizing: content-box;
       height: var(--ha-tile-head-height-tall, auto);
+      /* Home Assistant gives the head flex-basis 0, which ignores the height
+         above and squashes the head to nothing; take the height instead */
+      flex-basis: auto;
       flex-shrink: 1;
     }
     :host([d01-tall]) ::slotted([slot="features"]) {

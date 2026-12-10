@@ -1,7 +1,7 @@
 {
   "name": "design-01",
   "private": true,
-  "version": "0.3.8",
+  "version": "0.3.9",
   "type": "module",
   "description": "Design 01's rules as switches on your own Home Assistant",
   "scripts": {
