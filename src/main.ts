@@ -22,7 +22,7 @@ import {
   type GroupKey,
 } from "./rules";
 
-const VERSION = "0.3.7";
+const VERSION = "0.3.8";
 
 declare global {
   interface Window {
@@ -68,6 +68,8 @@ const load = (): Settings => {
       ...DEFAULTS,
       ...saved,
       rules: { ...DEFAULTS.rules, ...saved.rules },
+      // "No cards in settings" is off for now, for everyone (Matt, 10 Dec)
+      stripSettings: false,
     };
   } catch (_err) {
     return DEFAULTS;
@@ -635,7 +637,6 @@ const allRules = (on: boolean) =>
     set({
       rules: Object.fromEntries(RULES.map((r) => [r.key, on])),
       stripPopups: on,
-      stripSettings: on,
     }),
   );
 
@@ -1171,14 +1172,11 @@ function popOut() {
 }
 
 /* a card made of setting rows (settings, profile): mark the rows so the card
- * keeps its 12 padding round them, rows with two lines of text get 64, and
- * the last row keeps 12 under it */
+ * keeps its 12 padding round them and the last row keeps 12 under it */
 const ROW_TAG = /-row$|^ha-list-item|^ha-row-item|^ha-md-list-item|^ha-settings-row$/;
-const TWO_LINES = '[slot="supporting-text"], [slot="description"], .secondary';
-const hasTwoLines = (el: HTMLElement) =>
-  !!el.querySelector(TWO_LINES) ||
-  !!el.shadowRoot?.querySelector(TWO_LINES) ||
-  [...(el.shadowRoot?.children ?? [])].some((c) => !!c.querySelector?.(TWO_LINES));
+/* an automation editor row fills its own card (Automation rows rule): it
+ * isn't a row in a settings card, so it gets no inset round it */
+const NOT_SETTING_ROW = /^ha-automation-row$/;
 const toggleAttr = (el: HTMLElement, name: string, on: boolean) => {
   if (el.hasAttribute(name) !== on) el.toggleAttribute(name, on);
 };
@@ -1189,12 +1187,13 @@ const ALIGN = "calc(var(--ha-space-3, 12px) + var(--ha-space-4, 16px))";
 const markLastRow = (card: HTMLElement) => {
   const children = [...card.children] as HTMLElement[];
   const last = children[children.length - 1];
-  const hasRows = children.some((c) => ROW_TAG.test(c.localName));
+  const hasRows = children.some(
+    (c) => ROW_TAG.test(c.localName) && !NOT_SETTING_ROW.test(c.localName),
+  );
   const on = hasRows && !holding && !!settings.rules.rows;
   for (const child of children) {
-    const row = ROW_TAG.test(child.localName);
+    const row = ROW_TAG.test(child.localName) && !NOT_SETTING_ROW.test(child.localName);
     toggleAttr(child, "d01-row", row);
-    toggleAttr(child, "d01-two-line", row && hasTwoLines(child));
     toggleAttr(child, "d01-last-row", row && child === last);
     if (child.classList.contains("card-content")) {
       const want = on ? ALIGN : "";

@@ -67,6 +67,17 @@ export const RULES: DesignRule[] = [
       "Uses new tokens added in this lab only: --ha-tile-border-radius(-tall), --ha-tile-icon-size, --ha-tile-head-padding(-tall), --ha-tile-head-height-tall (head 40 + 12 gap, gives way when the tile is shorter so the padding stays 16 all round), --ha-tile-head-align, --ha-tile-head-grow, --ha-tile-head-min-height, --ha-tile-features-padding, --ha-card-feature-height.",
   },
   {
+    key: "tileEdge",
+    name: "Tile edge",
+    rule: "A tile on its own gets the 0.4 hairline edge, like cards; a tile inside a card (the Favourites or Summaries card, a coloured section) has none (off: no edge anywhere)",
+    off: true,
+    vars: {
+      "--ha-tile-edge-width": "0.4px",
+    },
+    misses:
+      "Uses a new token added in this lab only: --ha-tile-edge-width. Tiles otherwise take the card edge.",
+  },
+  {
     key: "controls",
     name: "Controls",
     rule: "Corner 16 (tracks, buttons, segments)",
@@ -127,7 +138,7 @@ export const RULES: DesignRule[] = [
   {
     key: "rows",
     name: "Rows",
-    rule: "Rows 56 tall (8 above and below a 40 icon, 12 at the sides), corner 24, gap 12, picture 40 with corner 16. Entities card lines are one-row tiles: padding 8 all round, 8 apart, value on the right",
+    rule: "Rows 56 tall (8 above and below a 40 icon, 12 at the sides), corner 24, gap 12, picture 40 with corner 16. Entities card lines of data are one-row tiles: padding 8 all round, 8 apart, value on the right. The icon stays in the top left with 12 to whatever follows it (words, a field, a control); a taller line grows downwards, the icon never moves to the middle",
     vars: {
       "--ha-list-row-border-radius": "24px",
       "--ha-list-row-padding": "var(--ha-space-3, 12px)",
@@ -211,7 +222,7 @@ export const RULES: DesignRule[] = [
   {
     key: "softChips",
     name: "Soft icon chips",
-    rule: "An icon that isn't a button gets a soft 3D look: a touch lighter at the top, a lit top edge and a faint shade along the base in the icon's colour. In a row it keeps its faint box; a summary icon has no box, only the shading; the area card's own icon stays bare",
+    rule: "An icon that isn't a button gets a soft 3D look: a touch lighter at the top, a lit top edge and a faint shade along the base in the icon's colour. In a row or a summary it has no box, only the shading (a button keeps its fill); the area card's own icon stays bare",
     vars: {
       "--ha-icon-soft-top": "rgba(255, 255, 255, 0.03)",
       "--ha-icon-soft-edge": "rgba(255, 255, 255, 0.0375)",
@@ -273,9 +284,8 @@ export const RULES: DesignRule[] = [
       "--ha-input-border-radius": "16px",
       "--ha-input-border": "0.4px solid var(--divider-color)",
       "--ha-input-background": "var(--ha-color-form-background)",
-      // fields 14 apart (popup gap); an empty hint takes no room
+      // fields 16 apart
       "--ha-form-field-gap": "var(--ha-space-4, 16px)",
-      "--ha-input-hint-min-height": "0px",
       "--ha-input-padding-bottom": "0px",
       "--ha-input-underline-height": "0px",
       "--ha-input-underline-focus-height": "0px",
@@ -313,7 +323,6 @@ export const RULES: DesignRule[] = [
       "--card-background-color": "#222222",
       "--ha-dialog-surface-background": "#222222",
       "--ha-color-form-background": "#2b2b2b",
-      "--ha-color-form-background-hover": "#333333",
       "--primary-text-color": "#d9d9d9",
       "--secondary-text-color": "#969696",
       "--divider-color": "rgba(255, 255, 255, 0.14)",
@@ -329,7 +338,6 @@ export const RULES: DesignRule[] = [
       "--card-background-color": "#fbf9f6",
       "--ha-dialog-surface-background": "#fbf9f6",
       "--ha-color-form-background": "#f3efea",
-      "--ha-color-form-background-hover": "#ebe5de",
       "--primary-text-color": "#26221e",
       "--secondary-text-color": "#6a625a",
       "--divider-color": "rgba(38, 34, 30, 0.12)",
@@ -484,6 +492,12 @@ export const INFO: Record<string, RuleInfo> = {
     works: false,
     todo: "Tiles have no settings of their own for corner, padding, icon size or control height.",
   },
+  tileEdge: {
+    group: "layout",
+    changes: "Tiles on their own: 0.4 hairline edge; inside a card: none",
+    works: false,
+    todo: "Tiles have no edge setting of their own; they take the card's.",
+  },
   icons: {
     group: "parts",
     changes: "Size, corners; row icons in a faint box",
@@ -563,7 +577,8 @@ export const INFO: Record<string, RuleInfo> = {
     todo: "Popup corners work now. The header, close button and sheet padding need new settings.",
   },
 };
-/* the two card removers, shown as switches in Lists and popups */
+/* the card remover, shown as a switch in Lists and popups. "No cards in
+   settings" is off for now (Matt, 10 Dec) */
 export const STRIP: {
   key: "stripPopups" | "stripSettings";
   name: string;
@@ -575,11 +590,5 @@ export const STRIP: {
     name: "No cards in popups",
     changes: "Cards inside popups",
     todo: "The lab removes these with a script. Each popup needs its cards taken out in code.",
-  },
-  {
-    key: "stripSettings",
-    name: "No cards in settings",
-    changes: "Cards on settings pages",
-    todo: "The lab removes these with a script. Each page needs its cards taken out in code.",
   },
 ];

@@ -21,7 +21,7 @@ To remove it, delete those lines and uninstall it in HACS.
 
 ## What the switches do
 
-The switches are in four groups: **Look** (colours, font, shadows), **Layout** (grid, sections, cards, tiles), **Parts** (icon buttons, controls, buttons, switch, fields, segments) and **Lists and popups** (rows, tables, automation rows, popups, cards inside popups and settings).
+The switches are in four groups: **Look** (colours, font, shadows), **Layout** (grid, sections, cards, tiles), **Parts** (icon buttons, controls, buttons, switch, fields, segments) and **Lists and popups** (rows, tables, automation rows, popups, cards inside popups).
 
 Each switch has a tag:
 
@@ -116,6 +116,12 @@ Was = Home Assistant today. Now = with the switch on. Spacing uses Home Assistan
 | Controls | 42 tall | 44 tall |
 | Space between controls | 12 | 12 |
 
+**Tile edge** (Needs code)
+
+| | Was | Now |
+|---|---|---|
+| Tile edge | none (Tile layout) | 0.4 hairline on a tile on its own, like cards; none on a tile inside a card |
+
 **Grid** (Works now)
 
 | | Was | Now |
@@ -192,7 +198,7 @@ Was = Home Assistant today. Now = with the switch on. Spacing uses Home Assistan
 
 | | Was | Now |
 |---|---|---|
-| Icon that isn't a button in a row | flat faint box | same box, a touch lighter at the top, lit top edge, faint shade along the base in the icon's colour |
+| Icon that isn't a button in a row | flat faint box | no box: only a touch lighter at the top, a lit top edge and a faint shade along the base in the icon's colour, like a summary icon |
 | Summary icon | bare | no box, only the soft 3D shading (lit top edge, faint shade along the base in the icon's colour) |
 | Area card's own icon | bare | bare, no box (it isn't a button and toggles nothing) |
 
@@ -235,10 +241,10 @@ Was = Home Assistant today. Now = with the switch on. Spacing uses Home Assistan
 | List inside its card | 0 | 12 in |
 | Rows in a settings card | on the card's edge | 12 in from the card's sides, words 28 in (like the title) |
 | Intro text in a settings card | 16 in | 28 in, lined up with the title and rows |
-| Rows with two lines of text | 56 | 64 |
 | Space under the last row of a card (settings, profile) | 0 | 12 |
 | Map pictures | 48, corner 12 | 40, corner 16 |
-| Entities card rows | 40 tall, 8 apart, words 16 from the icon | one-row tiles like the Favourites card: 56 tall, padding 8 all round, corner 24, 8 apart, value on the right, words 12 from the icon, highlight on hover like a tile |
+| Icon in a taller line (a field with its label, a slider) | centred, the field right against it | stays top left (8 in, 8 down), 12 to the field; the line grows downwards |
+| Entities card lines of data | 40 tall, 8 apart, words 16 from the icon | one-row tiles like the Favourites card: 56 tall, padding 8 all round, corner 24, 8 apart, value on the right, words 12 from the icon, highlight on hover like a tile |
 
 **Tables** (Needs code)
 
@@ -287,7 +293,6 @@ Was = Home Assistant today. Now = with the switch on. Spacing uses Home Assistan
 | | Was | Now |
 |---|---|---|
 | Cards inside popups | background and edge | none |
-| Cards on settings pages | background and edge | none |
 
 ## Sizes
 

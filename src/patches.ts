@@ -31,6 +31,8 @@ const sectionContainer = `
   .section-container.has-background {
     padding: var(--ha-section-padding, var(--ha-space-2));
     --ha-section-inner-gap: var(--ha-section-background-gap);
+    /* a coloured section is a card: tiles inside a card have no edge */
+    --ha-tile-edge-width: 0px;
   }
   .section-container.align-background {
     margin-top: var(--ha-section-padding, var(--ha-space-2));
@@ -95,7 +97,7 @@ export const PATCHES: Record<string, string> = {
     }
     /* tiles have no edge line (Matt, 2 Dec); cards keep the 0.4 hairline */
     :host([d01~="tiles"]) ha-card {
-      --ha-card-border-width: 0px;
+      --ha-card-border-width: var(--ha-tile-edge-width, 0px);
     }
     /* a device that's on is a soft tint of its colour with a
        richer icon; its controls take the same colour; an alert is solid red */
@@ -151,6 +153,8 @@ export const PATCHES: Record<string, string> = {
       --ha-tile-border-radius: var(--ha-tile-border-radius-tall);
       --ha-card-border-radius: var(--ha-tile-border-radius-tall);
       border-radius: var(--ha-tile-border-radius-tall);
+      /* tiles have no edge line (Tile layout rule), unless Tile edge is on */
+      --ha-card-border-width: var(--ha-tile-edge-width, 0px);
     }
     /* the area's own icon stays bare, as in Home Assistant: it isn't a
        button and doesn't toggle anything (Matt, 6 Dec) */
@@ -163,12 +167,6 @@ export const PATCHES: Record<string, string> = {
   "ha-config-navigation-list": `
     :host([d01~="icons"]) .icon-background {
       border-radius: var(--ha-icon-button-border-radius, var(--ha-border-radius-circle));
-    }
-  `,
-  /* the small coloured app icons in pickers (32 box): corner 12 */
-  "ha-combo-box-item": `
-    :host([d01~="icons"]) ::slotted(ha-app-icon.colored) {
-      border-radius: var(--ha-border-radius-lg, 12px);
     }
   `,
   /* the button bar in popups (light modes, fan modes…): a Segments control,
@@ -187,9 +185,6 @@ export const PATCHES: Record<string, string> = {
       margin-left: 2px;
       border-radius: calc(var(--ha-segments-border-radius, 16px) - var(--ha-segments-padding, 4px));
       background-color: var(--card-background-color);
-    }
-    :host([d01~="segments"]) ::slotted(.separator) {
-      height: 28px;
     }
   `,
   "ha-icon-button-toggle": `
@@ -293,14 +288,11 @@ export const PATCHES: Record<string, string> = {
     /* a card that ends in a list of rows keeps its 12 padding below the
        last row, so the words don't sit on the bottom edge */
     /* a card of setting rows: rows 12 in from the card's sides (the card's
-       padding), two-line rows 64 so the lines breathe, 12 under the last */
+       padding), 12 under the last */
     :host([d01~="rows"]) ::slotted([d01-row]) {
       display: block;
       margin-inline: var(--ha-space-3, 12px);
       --ha-row-item-padding-inline: var(--ha-space-4, 16px);
-    }
-    :host([d01~="rows"]) ::slotted([d01-two-line]) {
-      --ha-row-item-min-height: 64px;
     }
     :host([d01~="rows"]) ::slotted([d01-last-row]) {
       margin-bottom: var(--ha-space-3, 12px);
@@ -314,8 +306,9 @@ export const PATCHES: Record<string, string> = {
       padding: var(--ha-space-4, 16px) calc(var(--ha-space-3, 12px) + var(--ha-space-4, 16px)) var(--ha-space-4, 16px);
     }
   `,
-  /* a card of rows: each line is a one-row tile (as in the Favourites card),
-     12 in from the card, 8 apart */
+  /* a card of rows: each line of data is a one-row tile (as in the
+     Favourites card), 12 in from the card, 8 apart. Section titles, dividers
+     and lines of buttons aren't lines of data: Home Assistant's own */
   "hui-entities-card": `
     :host([d01~="titles"]) .card-content {
       padding: var(--ha-space-3, 12px);
@@ -325,7 +318,7 @@ export const PATCHES: Record<string, string> = {
       padding-top: 0;
       margin-top: 0;
     }
-    #states > div {
+    #states > div:not(:has(> hui-section-row, > hui-divider-row, > hui-buttons-row)) {
       padding: var(--ha-entity-row-padding, 0px);
       min-height: var(--ha-entity-row-min-height, auto);
       border-radius: var(--ha-entity-row-border-radius, 0);
@@ -335,11 +328,11 @@ export const PATCHES: Record<string, string> = {
       box-sizing: border-box;
     }
     /* a line highlights on hover like a tile does: the grey of an off tile
-       at 4% (section titles and dividers don't) */
-    :host([d01~="rows"]) #states > div:not(:has(> hui-section-row, > hui-divider-row)) {
+       at 4% */
+    :host([d01~="rows"]) #states > div:not(:has(> hui-section-row, > hui-divider-row, > hui-buttons-row)) {
       transition: background-color 180ms ease-in-out;
     }
-    :host([d01~="rows"]) #states > div:not(:has(> hui-section-row, > hui-divider-row)):hover {
+    :host([d01~="rows"]) #states > div:not(:has(> hui-section-row, > hui-divider-row, > hui-buttons-row)):hover {
       background-color: color-mix(in srgb, var(--state-inactive-color, #969696) 4%, transparent);
     }
   `,
@@ -359,16 +352,34 @@ export const PATCHES: Record<string, string> = {
       background: var(--ha-icon-opens-fill);
       --ha-state-badge-ink: text;
     }
+    /* a row's icon isn't a button (the row opens its popup): no box, only the
+       soft shading, like a summary icon (Matt, 10 Dec) */
     :host([d01~="icons"][d01~="softChips"]) state-badge:not(.has-image):not(.has-media-image) {
+      background-color: transparent;
       background-image: linear-gradient(180deg, var(--ha-icon-soft-top), transparent);
       box-shadow:
         inset 0 1px 0 var(--ha-icon-soft-edge),
         inset 0 -1px 0 color-mix(in srgb, currentColor 3%, transparent),
         inset 0 -3px 6px color-mix(in srgb, currentColor 3.5%, transparent);
     }
+    /* the icon stays in the top left corner: when a line grows taller (a
+       field with its label, a slider), what's beside it grows downwards and
+       the icon doesn't move to the middle (Matt, 10 Dec) */
+    /* and 12 to whatever follows it, words or a field or a control, so a
+       custom input isn't pressed up against the icon (Matt, 10 Dec): the gap
+       belongs to the icon, not to the words */
+    :host([d01~="rows"]) state-badge {
+      align-self: flex-start;
+      flex: none;
+      margin-inline-end: var(--ha-entity-row-info-gap, 12px);
+    }
     .info {
       padding-left: var(--ha-entity-row-info-gap, 16px);
       padding-inline-start: var(--ha-entity-row-info-gap, 16px);
+    }
+    :host([d01~="rows"]) .info {
+      padding-left: 0;
+      padding-inline-start: 0;
     }
   `,
   /* the media card keeps its own 16 from the edge, made for a 12 corner; with
@@ -553,8 +564,8 @@ export const PATCHES: Record<string, string> = {
       --row-gap: var(--ha-section-inner-gap, var(--ha-section-grid-row-gap, 8px));
       --column-gap: var(--ha-section-inner-gap, var(--ha-section-grid-column-gap, 8px));
     }
-    /* Figma Favourites card / Summaries card: one card, padding 10, corner 34,
-       rows inside without a fill of their own; no title */
+    /* Favourites card / Summaries card: one card, padding 12, rows inside
+       without a fill of their own; no title */
     :host([d01~="groupFavourites"][d01-group="favourites"]),
     :host([d01~="groupSummaries"][d01-group="summaries"]) {
       background: var(--ha-card-background, var(--card-background-color));
@@ -565,6 +576,8 @@ export const PATCHES: Record<string, string> = {
     }
     :host([d01~="groupFavourites"][d01-group="favourites"]) .card,
     :host([d01~="groupSummaries"][d01-group="summaries"]) .card {
+      /* tiles inside a card have no edge (Tile edge) */
+      --ha-tile-edge-width: 0px;
       --ha-card-background: transparent;
       --ha-card-border-width: 0px;
       --ha-card-box-shadow: none;
@@ -684,7 +697,7 @@ export const PATCHES: Record<string, string> = {
     }
   `,
   "ha-textarea": waInput,
-  /* an entity's Settings form: fields 14 apart */
+  /* an entity's Settings form: fields 16 apart */
   "entity-registry-settings-editor": `
     ha-input,
     ha-icon-picker,

@@ -216,10 +216,10 @@ export const NOTES: Record<string, Note> = {
       ["List inside its card", "0", "12 in"],
       ["Rows in a settings card", "on the card's edge", "12 in from the card's sides, words 28 in (like the title)"],
       ["Intro text in a settings card", "16 in", "28 in, lined up with the title and rows"],
-      ["Rows with two lines of text", "56", "64"],
       ["Space under the last row of a card (settings, profile)", "0", "12"],
       ["Map pictures", "48, corner 12", "40, corner 16"],
-      ["Entities card rows", "40 tall, 8 apart, words 16 from the icon", "one-row tiles like the Favourites card: 56 tall, padding 8 all round, corner 24, 8 apart, value on the right, words 12 from the icon, highlight on hover like a tile"],
+      ["Icon in a taller line (a field with its label, a slider)", "centred, the field right against it", "stays top left (8 in, 8 down), 12 to the field; the line grows downwards"],
+      ["Entities card lines of data", "40 tall, 8 apart, words 16 from the icon", "one-row tiles like the Favourites card: 56 tall, padding 8 all round, corner 24, 8 apart, value on the right, words 12 from the icon, highlight on hover like a tile"],
     ],
     code: [
       "src/components/item/ha-list-item-base.ts",
@@ -247,9 +247,13 @@ export const NOTES: Record<string, Note> = {
       "src/panels/config/automation/styles.ts",
     ],
   },
+  tileEdge: {
+    was: [["Tile edge", "none (Tile layout)", "0.4 hairline on a tile on its own, like cards; none on a tile inside a card"]],
+    code: ["src/components/tile/ha-tile-container.ts"],
+  },
   softChips: {
     was: [
-      ["Icon that isn't a button in a row", "flat faint box", "same box, a touch lighter at the top, lit top edge, faint shade along the base in the icon's colour"],
+      ["Icon that isn't a button in a row", "flat faint box", "no box: only a touch lighter at the top, a lit top edge and a faint shade along the base in the icon's colour, like a summary icon"],
       ["Summary icon", "bare", "no box, only the soft 3D shading (lit top edge, faint shade along the base in the icon's colour)"],
       ["Area card's own icon", "bare", "bare, no box (it isn't a button and toggles nothing)"],
     ],
@@ -295,8 +299,5 @@ export const NOTES: Record<string, Note> = {
   },
   stripPopups: {
     was: [["Cards inside popups", "background and edge", "none"]],
-  },
-  stripSettings: {
-    was: [["Cards on settings pages", "background and edge", "none"]],
   },
 };
