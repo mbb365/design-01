@@ -383,6 +383,20 @@ export const RULES: DesignRule[] = [
       "Card titles: only the size has a setting today (--ha-card-header-font-size). Section labels (heading cards) have settings for size, weight and line height. Uses new tokens: --ha-card-title-font-weight, --ha-card-title-line-height, --ha-card-title-letter-spacing, --ha-heading-card-title-letter-spacing. The weather and calendar cards draw their own titles.",
   },
   {
+    key: "textSizes",
+    name: "Text sizes",
+    rule: "Tile title 14 / 20, subtitle 16 / 20 (the Head in Figma)",
+    vars: {
+      "--ha-tile-info-primary-font-size": "14px",
+      "--ha-tile-info-primary-line-height": "20px",
+      "--ha-tile-info-secondary-font-size": "16px",
+      "--ha-tile-info-secondary-line-height": "20px",
+    },
+    misses:
+      "Uses Home Assistant's own tile text settings. Lines of text drawn outside a tile (entity rows, settings lists) keep their sizes.",
+    off: true,
+  },
+  {
     key: "groupFavourites",
     name: "Grouped favourites",
     rule: "Overview: favourites in one card; padding 12, rows 8 apart without their own fill, no title",
@@ -459,6 +473,12 @@ export const INFO: Record<string, RuleInfo> = {
     changes: "Overview: house name as the page title, greeting above",
     works: false,
     todo: "Overview has no page title, and Edit overview has no House name switch.",
+  },
+  textSizes: {
+    group: "look",
+    changes: "Tile title and subtitle sizes",
+    works: true,
+    todo: "Not covered yet: lines of text outside tiles (entity rows, settings lists).",
   },
   type: {
     group: "look",

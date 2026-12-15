@@ -68,6 +68,12 @@ export const NOTES: Record<string, Note> = {
       "src/panels/calendar/ha-full-calendar.ts",
     ],
   },
+  textSizes: {
+    was: [
+      ["Tile title", "14, line 22.4", "14, line 20"],
+      ["Tile subtitle (state)", "12, line 14.4", "16, line 20"],
+    ],
+  },
   groupFavourites: {
     was: [
       ["Favourites", "a heading, then one card per favourite", "one card, rows inside, no heading, rows 8 apart"],

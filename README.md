@@ -92,6 +92,13 @@ Was = Home Assistant today. Now = with the switch on. Spacing uses Home Assistan
 | Calendar title row | 12 down, 8 in | 28 tall, 12 down, title 28 in; Today and views 20 in, 12 below |
 | Section label (Summaries, Favourites…) | 16, 400, line 1.6 | 18, 400, line 1.2, −1% (16 on phones) |
 
+**Text sizes** (Works now)
+
+| | Was | Now |
+|---|---|---|
+| Tile title | 14, line 22.4 | 14, line 20 |
+| Tile subtitle (state) | 12, line 14.4 | 16, line 20 |
+
 ### Layout
 
 **Cards** (Works now)
