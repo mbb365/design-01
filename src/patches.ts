@@ -67,10 +67,16 @@ export const PATCHES: Record<string, string> = {
     :host([d01-tall]) .background {
       border-radius: ${TILE_CORNER_TALL};
     }
-    .content {
+    .content:not(.vertical) {
       padding: var(--ha-tile-head-padding, 0 10px);
     }
-    :host([d01-tall]) .content {
+    /* vertical content layout keeps Home Assistant's centred stack (icon,
+       name, state); with controls it takes the rule's 16 round the tile and
+       12 down to the controls */
+    :host([d01-tall]) .content.vertical {
+      padding: var(--ha-tile-head-padding-vertical-tall, 10px var(--ha-space-2));
+    }
+    :host([d01-tall]) .content:not(.vertical) {
       padding: var(--ha-tile-head-padding-tall, var(--ha-tile-head-padding, 0 10px));
       align-items: var(--ha-tile-head-align, center);
       flex-grow: var(--ha-tile-head-grow, 1);

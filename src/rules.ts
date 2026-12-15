@@ -56,6 +56,9 @@ export const RULES: DesignRule[] = [
       "--ha-tile-head-padding": "0 var(--ha-space-2, 8px)",
       "--ha-tile-head-padding-tall": "var(--ha-space-4, 16px) var(--ha-space-4, 16px) 0",
       "--ha-tile-head-height-tall": "calc(40px + var(--ha-space-3, 12px))",
+      // vertical content layout with controls: stays a centred stack, 16
+      // round the tile, 12 down to the controls
+      "--ha-tile-head-padding-vertical-tall": "var(--ha-space-4, 16px) var(--ha-space-4, 16px) var(--ha-space-3, 12px)",
       "--ha-tile-head-align": "flex-start",
       "--ha-tile-head-grow": "0",
       "--ha-tile-head-min-height": "0px",
@@ -64,7 +67,7 @@ export const RULES: DesignRule[] = [
       "--ha-card-feature-height": "44px",
     },
     misses:
-      "Uses new tokens added in this lab only: --ha-tile-border-radius(-tall), --ha-tile-icon-size, --ha-tile-head-padding(-tall), --ha-tile-head-height-tall (head 40 + 12 gap, gives way when the tile is shorter so the padding stays 16 all round), --ha-tile-head-align, --ha-tile-head-grow, --ha-tile-head-min-height, --ha-tile-features-padding, --ha-card-feature-height.",
+      "Uses new tokens added in this lab only: --ha-tile-border-radius(-tall), --ha-tile-icon-size, --ha-tile-head-padding(-tall, -vertical-tall), --ha-tile-head-height-tall (head 40 + 12 gap, gives way when the tile is shorter so the padding stays 16 all round), --ha-tile-head-align, --ha-tile-head-grow, --ha-tile-head-min-height, --ha-tile-features-padding, --ha-card-feature-height.",
   },
   {
     key: "tileEdge",
