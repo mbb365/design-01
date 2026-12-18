@@ -4,20 +4,25 @@ Design 01's rules as on/off switches on your own Home Assistant. Flip a switch a
 
 Your switches are kept in your browser only. Nothing changes for anyone else in your home, and nothing is saved to Home Assistant.
 
+## Install
 
-# Install
+1. In HACS, open the menu → **Custom repositories**, add `https://github.com/mbb365/design-01` with the type **Dashboard**, and download **Design 01**.
+2. So it loads on every page (settings too, not only dashboards), add this to `configuration.yaml` and restart Home Assistant:
 
-In HACS, open the menu → Custom repositories, add this repository's URL with the type Dashboard, and install Design 01.
+   ```yaml
+   frontend:
+     extra_module_url:
+       - /hacsfiles/design-01/design-01.js
+   ```
 
-So it loads on every page (settings too, not only dashboards), add this to configuration.yaml and restart Home Assistant:
+3. If HACS added a `design-01.js` resource (Settings → Dashboards → ⋮ → Resources), delete it, so Design 01 doesn't load twice.
+4. Reload the page. The **Design 01** button is at the bottom centre. Turn the switches on in its panel; some, like Text sizes, start off.
 
-frontend:
-  extra_module_url:
-    - /hacsfiles/design-01/design-01.js
-Reload the page. The Design 01 button is at the bottom centre.
+Updates from HACS show on the next reload, with no hard refresh needed.
+
+**Installed it before 1 Dec 2026, when it was called "homecore-switches"?** Change the line in `configuration.yaml` to the one above. The old one points at a file that no longer exists.
 
 To remove it, delete those lines and uninstall it in HACS.
-
 
 ## What the switches do
 
@@ -317,21 +322,6 @@ Every size and space is on the 4 px scale except the hairline (decided 2 Dec).
 | Row height | 56 |
 | Hairline | 0.4 (stays; on a 1x screen it can show as a faint full pixel or disappear) |
 <!-- was-now:end -->
-
-## Install
-
-1. In HACS, open the menu → **Custom repositories**, add this repository's URL with the type **Dashboard**, and install **Design 01**.
-2. So it loads on every page (settings too, not only dashboards), add this to `configuration.yaml` and restart Home Assistant:
-
-   ```yaml
-   frontend:
-     extra_module_url:
-       - /hacsfiles/design-01/design-01.js
-   ```
-
-3. Reload the page. The **Design 01** button is at the bottom centre.
-
-To remove it, delete those lines and uninstall it in HACS.
 
 ## For testing only
 
