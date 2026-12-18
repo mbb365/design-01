@@ -110,8 +110,9 @@ export const NOTES: Record<string, Note> = {
   grid: {
     was: [
       ["Row height", "56", "56 (unchanged)"],
-      ["Space between cards", "8", "16"],
+      ["Space between cards side by side", "8", "16"],
       ["Space between sections", "32 across, 24 down", "16"],
+      ["Space between rows of cards", "8", "16, now with Tile layout (it sets how tall a card of several rows is)"],
     ],
   },
   sections: {
@@ -145,6 +146,7 @@ export const NOTES: Record<string, Note> = {
       ["Padding, with controls", "10 sides, 0 top", "16 all round, inside a card too"],
       ["Controls", "42 tall", "44 tall"],
       ["Space between controls", "12", "12"],
+      ["Space between rows of cards", "8 (16 with Grid)", "16, so a two-row tile is always 128 and its inside never changes"],
     ],
     code: [
       "src/components/tile/ha-tile-container.ts",

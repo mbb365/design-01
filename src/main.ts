@@ -22,7 +22,7 @@ import {
   type GroupKey,
 } from "./rules";
 
-const VERSION = "0.3.11";
+const VERSION = "0.3.12";
 
 declare global {
   interface Window {
@@ -1277,8 +1277,23 @@ const start = () => {
   window.addEventListener("location-changed", () => setTimeout(tick, 300));
 };
 
+/* Home Assistant tells browsers to keep HACS files for 31 days, so after an
+ * update a tester's browser could keep running the old Design 01. Once it
+ * has started, fetch our own file again past the browser's copy: the next
+ * page reload then runs the newest release, with nothing to change by hand. */
+const refreshOwnCopy = () => {
+  const urls = new Set(
+    performance
+      .getEntriesByType("resource")
+      .map((e) => e.name)
+      .filter((n) => /\/design-01\.js(\?|$)/.test(n)),
+  );
+  for (const url of urls) fetch(url, { cache: "reload" }).catch(() => {});
+};
+
 if (!window.__design01) {
   window.__design01 = VERSION;
+  setTimeout(refreshOwnCopy, 10000);
   // eslint-disable-next-line no-console
   console.info(
     `%c Design 01 ${VERSION} `,

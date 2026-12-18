@@ -47,8 +47,11 @@ export const RULES: DesignRule[] = [
   {
     key: "tiles",
     name: "Tile layout",
-    rule: "One row: corner 24, padding 8 all round, icon 40. With controls: corner 28, padding 16 all round, head at the top, controls 44 tall and 12 apart. No edge line",
+    rule: "One row: corner 24, padding 8 all round, icon 40. With controls: corner 28, padding 16 all round, head at the top, controls 44 tall and 12 apart. No edge line. 16 between rows of cards, so a two-row tile is 128 (16 + 40 + 12 + 44 + 16) whatever Grid is set to",
     vars: {
+      // a card two rows tall is 56 + this gap + 56, so the tile's inside only
+      // adds up with 16 here; it lives with the tiles, not with Grid
+      "--ha-section-grid-row-gap": "var(--ha-space-4, 16px)",
       "--ha-tile-border-radius": "24px",
       "--ha-tile-border-radius-tall": "28px",
       "--ha-tile-icon-size": "40px",
@@ -93,10 +96,9 @@ export const RULES: DesignRule[] = [
   {
     key: "grid",
     name: "Grid",
-    rule: "Rows 56 (Home Assistant's own), gaps 16",
+    rule: "Rows 56 (Home Assistant's own); 16 between cards side by side and between sections. The 16 between rows comes with Tile layout, as it sets how tall a card of several rows is",
     vars: {
       "--ha-section-grid-row-height": "56px",
-      "--ha-section-grid-row-gap": "var(--ha-space-4, 16px)",
       "--ha-section-grid-column-gap": "var(--ha-space-4, 16px)",
       "--ha-view-sections-column-gap": "var(--ha-space-4, 16px)",
       "--ha-view-sections-row-gap": "var(--ha-space-4, 16px)",
