@@ -6,7 +6,7 @@ Your switches are kept in your browser only. Nothing changes for anyone else in 
 
 ## Install
 
-1. In HACS, open the menu → **Custom repositories**, add `https://github.com/mbb365/design-01` with the type **Dashboard**, and download **Design 01**.
+1. In Marketplace (it used to be called HACS), open the menu → **Custom repositories**, add `https://github.com/mbb365/design-01` with the type **Dashboard**, and download **Design 01**.
 2. So it loads on every page (settings too, not only dashboards), add this to `configuration.yaml` and restart Home Assistant:
 
    ```yaml
@@ -15,14 +15,14 @@ Your switches are kept in your browser only. Nothing changes for anyone else in 
        - /hacsfiles/design-01/design-01.js
    ```
 
-3. If HACS added a `design-01.js` resource (Settings → Dashboards → ⋮ → Resources), delete it, so Design 01 doesn't load twice.
+3. If Marketplace added a `design-01.js` resource (Settings → Dashboards → ⋮ → Resources), delete it, so Design 01 doesn't load twice.
 4. Reload the page. The **Design 01** button is at the bottom centre. Turn the switches on in its panel; some, like Text sizes, start off.
 
-Updates from HACS show on the next reload, with no hard refresh needed.
+Updates from Marketplace show on the next reload, with no hard refresh needed.
 
 **Installed it before 1 Dec 2026, when it was called "homecore-switches"?** Change the line in `configuration.yaml` to the one above. The old one points at a file that no longer exists.
 
-To remove it, delete those lines and uninstall it in HACS.
+To remove it, delete those lines and uninstall it in Marketplace.
 
 ## What the switches do
 
