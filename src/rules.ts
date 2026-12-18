@@ -47,30 +47,27 @@ export const RULES: DesignRule[] = [
   {
     key: "tiles",
     name: "Tile layout",
-    rule: "One row: corner 24, padding 8 all round, icon 40. With controls: corner 28, padding 16 all round, head at the top, controls 44 tall and 12 apart. No edge line. 16 between rows of cards, so a two-row tile is 128 (16 + 40 + 12 + 44 + 16) whatever Grid is set to",
+    rule: "One row: corner 24, padding 8 all round, icon 40. With controls: corner 28, padding 16 at the sides and 12 top and bottom, head at the top, controls 44 tall and 12 apart. No edge line. Home Assistant's own 8 between rows of cards, so a two-row tile is 120 (12 + 40 + 12 + 44 + 12) and as much fits on screen as before",
     vars: {
-      // a card two rows tall is 56 + this gap + 56, so the tile's inside only
-      // adds up with 16 here; it lives with the tiles, not with Grid
-      "--ha-section-grid-row-gap": "var(--ha-space-4, 16px)",
       "--ha-tile-border-radius": "24px",
       "--ha-tile-border-radius-tall": "28px",
       "--ha-tile-icon-size": "40px",
       // one row: 8 all round (56 = 8 + 40 + 8), so corner 24 = icon corner 16 + 8
       "--ha-tile-head-padding": "0 var(--ha-space-2, 8px)",
-      "--ha-tile-head-padding-tall": "var(--ha-space-4, 16px) var(--ha-space-4, 16px) 0",
+      "--ha-tile-head-padding-tall": "var(--ha-space-3, 12px) var(--ha-space-4, 16px) 0",
       "--ha-tile-head-height-tall": "calc(40px + var(--ha-space-3, 12px))",
-      // vertical content layout with controls: stays a centred stack, 16
-      // round the tile, 12 down to the controls
-      "--ha-tile-head-padding-vertical-tall": "var(--ha-space-4, 16px) var(--ha-space-4, 16px) var(--ha-space-3, 12px)",
+      // vertical content layout with controls: stays a centred stack, 12
+      // top, 16 at the sides, 12 down to the controls
+      "--ha-tile-head-padding-vertical-tall": "var(--ha-space-3, 12px) var(--ha-space-4, 16px) var(--ha-space-3, 12px)",
       "--ha-tile-head-align": "flex-start",
       "--ha-tile-head-grow": "0",
       "--ha-tile-head-min-height": "0px",
-      "--ha-tile-features-padding": "0 var(--ha-space-4, 16px) var(--ha-space-4, 16px)",
+      "--ha-tile-features-padding": "0 var(--ha-space-4, 16px) var(--ha-space-3, 12px)",
       "--ha-card-feature-gap": "var(--ha-space-3, 12px)",
       "--ha-card-feature-height": "44px",
     },
     misses:
-      "Uses new tokens added in this lab only: --ha-tile-border-radius(-tall), --ha-tile-icon-size, --ha-tile-head-padding(-tall, -vertical-tall), --ha-tile-head-height-tall (head 40 + 12 gap, gives way when the tile is shorter so the padding stays 16 all round), --ha-tile-head-align, --ha-tile-head-grow, --ha-tile-head-min-height, --ha-tile-features-padding, --ha-card-feature-height.",
+      "Uses new tokens added in this lab only: --ha-tile-border-radius(-tall), --ha-tile-icon-size, --ha-tile-head-padding(-tall, -vertical-tall), --ha-tile-head-height-tall (head 40 + 12 gap, gives way when the tile is shorter so the padding stays 12 top and bottom), --ha-tile-head-align, --ha-tile-head-grow, --ha-tile-head-min-height, --ha-tile-features-padding, --ha-card-feature-height.",
   },
   {
     key: "tileEdge",
@@ -96,7 +93,7 @@ export const RULES: DesignRule[] = [
   {
     key: "grid",
     name: "Grid",
-    rule: "Rows 56 (Home Assistant's own); 16 between cards side by side and between sections. The 16 between rows comes with Tile layout, as it sets how tall a card of several rows is",
+    rule: "Rows 56 and 8 between rows (Home Assistant's own, so as much fits on screen as before); 16 between cards side by side and between sections",
     vars: {
       "--ha-section-grid-row-height": "56px",
       "--ha-section-grid-column-gap": "var(--ha-space-4, 16px)",

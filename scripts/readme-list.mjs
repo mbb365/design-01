@@ -33,7 +33,7 @@ Every size and space is on the 4 px scale except the hairline (decided 2 Dec).
 
 | Size | Value |
 |---|---|
-| Control, button, field and search height | 44 (a two-row tile is 128: 16 + 40 + 12 + 44 + 16) |
+| Control, button, field and search height | 44 (a two-row tile is 120: 12 + 40 + 12 + 44 + 12) |
 | Card, section and popup corner | 36 (tile 24 + padding 12, so corners nest) |
 | Tile corner | 24 one row, 28 with controls |
 | Icon buttons | 40 |

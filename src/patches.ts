@@ -71,8 +71,8 @@ export const PATCHES: Record<string, string> = {
       padding: var(--ha-tile-head-padding, 0 10px);
     }
     /* vertical content layout keeps Home Assistant's centred stack (icon,
-       name, state); with controls it takes the rule's 16 round the tile and
-       12 down to the controls */
+       name, state); with controls it takes the rule's 12 top, 16 at the sides
+       and 12 down to the controls */
     :host([d01-tall]) .content.vertical {
       padding: var(--ha-tile-head-padding-vertical-tall, 10px var(--ha-space-2));
     }
