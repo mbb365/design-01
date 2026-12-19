@@ -71,8 +71,8 @@ export const PATCHES: Record<string, string> = {
       padding: var(--ha-tile-head-padding, 0 10px);
     }
     /* vertical content layout keeps Home Assistant's centred stack (icon,
-       name, state); with controls it takes the rule's 12 top, 16 at the sides
-       and 12 down to the controls */
+       name, state); with controls it takes the rule's 12 all round and 12 down
+       to the controls */
     :host([d01-tall]) .content.vertical {
       padding: var(--ha-tile-head-padding-vertical-tall, 10px var(--ha-space-2));
     }
@@ -568,6 +568,16 @@ export const PATCHES: Record<string, string> = {
   /* coloured sections */
   "hui-sections-view": sectionContainer,
   "hui-view-sidebar": sectionContainer,
+  /* an entity card takes the tile shape: 12 in from every edge, the name on
+     a 40 line like a tile head */
+  "hui-entity-card": `
+    :host([d01~="cards"]) .header {
+      padding: var(--ha-space-3, 12px) var(--ha-space-3, 12px) 0;
+    }
+    :host([d01~="cards"]) .info {
+      padding: 0 var(--ha-space-3, 12px) var(--ha-space-3, 12px);
+    }
+  `,
   "hui-grid-section": `
     :host {
       --row-gap: var(--ha-section-inner-gap, var(--ha-section-grid-row-gap, 8px));

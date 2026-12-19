@@ -18,7 +18,7 @@ export const RULES: DesignRule[] = [
   {
     key: "cards",
     name: "Cards",
-    rule: "Corner 36, hairline edge 0.4",
+    rule: "A card that holds tiles: corner 36. Any other card takes the tile shape: corner 24 when one row tall, 28 when taller, and the entity card 12 in from its edges. Hairline edge 0.4",
     vars: {
       "--ha-card-border-radius": "36px",
       "--ha-card-border-width": "0.4px",
@@ -47,22 +47,22 @@ export const RULES: DesignRule[] = [
   {
     key: "tiles",
     name: "Tile layout",
-    rule: "One row: corner 24, padding 8 all round, icon 40. With controls: corner 28, padding 16 at the sides and 12 top and bottom, head at the top, controls 44 tall and 12 apart. No edge line. Home Assistant's own 8 between rows of cards, so a two-row tile is 120 (12 + 40 + 12 + 44 + 12) and as much fits on screen as before",
+    rule: "One row: corner 24, padding 8 all round, icon 40. With controls: corner 28, padding 12 all round (icon corner 16 + 12 = 28), head at the top, controls 44 tall and 12 apart. No edge line. Home Assistant's own 8 between rows of cards, so a two-row tile is 120 (12 + 40 + 12 + 44 + 12) and as much fits on screen as before",
     vars: {
       "--ha-tile-border-radius": "24px",
       "--ha-tile-border-radius-tall": "28px",
       "--ha-tile-icon-size": "40px",
       // one row: 8 all round (56 = 8 + 40 + 8), so corner 24 = icon corner 16 + 8
       "--ha-tile-head-padding": "0 var(--ha-space-2, 8px)",
-      "--ha-tile-head-padding-tall": "var(--ha-space-3, 12px) var(--ha-space-4, 16px) 0",
+      "--ha-tile-head-padding-tall": "var(--ha-space-3, 12px) var(--ha-space-3, 12px) 0",
       "--ha-tile-head-height-tall": "calc(40px + var(--ha-space-3, 12px))",
       // vertical content layout with controls: stays a centred stack, 12
-      // top, 16 at the sides, 12 down to the controls
-      "--ha-tile-head-padding-vertical-tall": "var(--ha-space-3, 12px) var(--ha-space-4, 16px) var(--ha-space-3, 12px)",
+      // all round, 12 down to the controls
+      "--ha-tile-head-padding-vertical-tall": "var(--ha-space-3, 12px)",
       "--ha-tile-head-align": "flex-start",
       "--ha-tile-head-grow": "0",
       "--ha-tile-head-min-height": "0px",
-      "--ha-tile-features-padding": "0 var(--ha-space-4, 16px) var(--ha-space-3, 12px)",
+      "--ha-tile-features-padding": "0 var(--ha-space-3, 12px) var(--ha-space-3, 12px)",
       "--ha-card-feature-gap": "var(--ha-space-3, 12px)",
       "--ha-card-feature-height": "44px",
     },
@@ -504,8 +504,8 @@ export const INFO: Record<string, RuleInfo> = {
   },
   cards: {
     group: "layout",
-    changes: "Corners, edge",
-    works: true,
+    changes: "Corners (tile shape unless it holds tiles), edge",
+    works: false,
     todo: "Not covered yet: the 10 padding inside a card. Each card sets its own. Tiles copy the card corner unless Tile layout is on.",
   },
   tiles: {

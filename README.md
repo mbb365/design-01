@@ -106,11 +106,13 @@ Was = Home Assistant today. Now = with the switch on. Spacing uses Home Assistan
 
 ### Layout
 
-**Cards** (Works now)
+**Cards** (Needs code)
 
 | | Was | Now |
 |---|---|---|
-| Corner | 12 | 36 |
+| Corner, card that holds tiles | 12 | 36 |
+| Corner, any other card | 12 | Tile shape: 24 one row tall, 28 taller |
+| Entity card from the edge | 16 sides, 8 top | 12 all round, like a tile |
 | Edge | 1 | 0.4 |
 | Media card content from the edge | 16 | 28, like card titles (icons line up by their glyph) |
 
@@ -124,7 +126,7 @@ Was = Home Assistant today. Now = with the switch on. Spacing uses Home Assistan
 | Area tile corners (card, hover) | card 36, hover 24 | 28, all matching |
 | Icon | 36 | 40 |
 | Padding, one row | 10 sides | 8 all round (icon corner 16 + 8 = tile corner 24) |
-| Padding, with controls | 10 sides, 0 top | 16 at the sides, 12 top and bottom, inside a card too |
+| Padding, with controls | 10 sides, 0 top | 12 all round, inside a card too (icon corner 16 + 12 = corner 28) |
 | Controls | 42 tall | 44 tall |
 | Space between controls | 12 | 12 |
 | Space between rows of cards | 8 | 8 (unchanged), so a two-row tile is 120: 12 + 40 + 12 + 44 + 12 |

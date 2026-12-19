@@ -22,7 +22,7 @@ import {
   type GroupKey,
 } from "./rules";
 
-const VERSION = "0.3.13";
+const VERSION = "0.3.14";
 
 declare global {
   interface Window {
@@ -153,6 +153,37 @@ const markTall = (el: HTMLElement) => {
     !!el.querySelector(':scope > [slot="features"]') &&
     !el.shadowRoot?.querySelector(".container.inline");
   if (el.hasAttribute("d01-tall") !== tall) el.toggleAttribute("d01-tall", tall);
+};
+
+/* Cards rule: a card that holds tiles keeps the card corner (36); any other
+   card takes the tile shape, 24 when one row tall and 28 when taller */
+const holdsTile = (el: Element): boolean => {
+  const roots: (Element | ShadowRoot)[] = [el];
+  while (roots.length) {
+    const r = roots.pop()!;
+    for (const c of r.querySelectorAll("*")) {
+      if (c.localName === "hui-tile-card") return true;
+      if (c.shadowRoot) roots.push(c.shadowRoot);
+    }
+    if (r instanceof Element && r.shadowRoot) roots.push(r.shadowRoot);
+  }
+  return false;
+};
+const markCardShape = (el: HTMLElement) => {
+  const on = !holding && settings.rules.cards;
+  let corner = "";
+  if (on && !holdsTile(el)) {
+    const h = el.getBoundingClientRect().height;
+    if (!h) return;
+    corner =
+      h <= 64
+        ? "var(--ha-tile-border-radius, 24px)"
+        : "var(--ha-tile-border-radius-tall, 28px)";
+  }
+  if (el.style.getPropertyValue("--ha-card-border-radius") !== corner) {
+    if (corner) el.style.setProperty("--ha-card-border-radius", corner);
+    else el.style.removeProperty("--ha-card-border-radius");
+  }
 };
 
 /* Design 01 colours: each tile's icon chip (tones.ts) */
@@ -305,6 +336,7 @@ const patchElement = (el: HTMLElement) => {
   }
   if (el.localName === "ha-tile-container") markTall(el);
   if (el.localName === "hui-tile-card") markTone(el as TileCard);
+  else if (/^hui-.+-card$/.test(el.localName)) markCardShape(el);
   if (el.localName === "hui-home-summary-card") markSummary(el);
   profileSwitch(el);
   if (el.localName === "ha-card") markLastRow(el);
